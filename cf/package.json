@@ -1,0 +1,14 @@
+{
+  "name": "neko-services-ui5-router",
+  "version": "0.1.0",
+  "dependencies": {
+    "@sap/approuter": "24.0.0"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "private": true,
+  "scripts": {
+    "start": "node node_modules/@sap/approuter/approuter.js"
+  }
+}

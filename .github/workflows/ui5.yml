@@ -1,0 +1,28 @@
+name: UI5
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix cf --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - name: Validate deployment and XML
+        run: |
+          test -s cf/dist/resources/sap-ui-core.js
+          test -s cf/dist/Component-preload.js
+          python3 -c 'from pathlib import Path; import xml.etree.ElementTree as ET; [ET.parse(p) for p in Path("webapp").rglob("*.xml")]'
+          node -e "require('./cf/node_modules/@sap/approuter/lib/configuration/validators').validateXsApp(require('./cf/xs-app.json'), null, process.cwd()+'/cf')"

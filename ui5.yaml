@@ -1,0 +1,13 @@
+specVersion: "4.0"
+metadata:
+  name: uim.eventmesh
+type: application
+framework:
+  name: OpenUI5
+  version: "1.120.51"
+  libraries:
+    - name: sap.ui.core
+    - name: sap.m
+    - name: themelib_sap_fiori_3
+    - name: sap.f
+    - name: sap.ui.layout
