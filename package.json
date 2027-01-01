@@ -1,0 +1,16 @@
+{
+  "name": "neko-services-ui5",
+  "version": "0.1.0",
+  "devDependencies": {
+    "@ui5/cli": "4.0.73"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "private": true,
+  "scripts": {
+    "start": "ui5 serve",
+    "build": "ui5 build --all --clean-dest --dest cf/dist",
+    "test": "node --test test/*.test.cjs"
+  }
+}

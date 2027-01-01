@@ -1,0 +1,8 @@
+applications:
+  - name: neko-services-ui5
+    path: cf
+    memory: 512M
+    buildpacks: [nodejs_buildpack]
+    services:
+      - neko-services-ui5-auth
+      - neko-services-ui5-destination

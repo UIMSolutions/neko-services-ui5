@@ -1,0 +1,19 @@
+{
+  "welcomeFile": "/index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/(odata/v4/event-mesh/.*)$",
+      "target": "/$1",
+      "destination": "neko-services",
+      "authenticationType": "xsuaa",
+      "csrfProtection": true
+    },
+    {
+      "source": "^/(.*)$",
+      "target": "$1",
+      "localDir": "dist",
+      "authenticationType": "xsuaa"
+    }
+  ]
+}
